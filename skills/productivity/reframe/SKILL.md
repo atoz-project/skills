@@ -12,7 +12,7 @@ Open every link you cite and confirm the source uses the term that way. Drop any
 
 ## Interview mode
 
-When called by grilling, return only distinctions that would change a question or uncover a missing decision. For each, give the plain meaning and a concrete consequence. Leave competing interpretations open for the user to settle. Hand back to the same interview here, without a term list or rewrite.
+When called by grilling, return only distinctions that would change a question or uncover a missing decision. For each, give the established term, its plain meaning and a concrete consequence. Leave competing interpretations open for the user to settle. Hand back to the same interview here, without a term list or rewrite.
 
 ## Standalone
 
