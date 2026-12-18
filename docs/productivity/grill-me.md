@@ -18,6 +18,10 @@ Which of the three grilling skills you want depends on what is in front of you:
 
 Leave [plan mode](https://www.aihero.dev/ai-coding-dictionary/agent-mode) off. Plan mode makes the agent hurry to produce a plan, when you want it to keep asking questions.
 
+## Prerequisites
+
+If you install individual skills, include `grilling`, `reframe` and `sharpen` from this fork. They handle the interview, explain unfamiliar terms as you need them and check the agreed outcome before confirmation.
+
 ## It's a conversation, not an interview
 
 The skill asks the questions, but **you** own the scope. People often miss this. It is the difference between a session that turns an idea into decisions and one that produces confident nonsense.
@@ -46,7 +50,7 @@ Sessions grow too long when you try to talk through an ungrillable question. The
 ## Common questions
 
 **How many questions should I expect, and how do I know when it ends?**
-Count rounds, not questions. Forty-six questions across four rounds is an ordinary session. It ends when the frontier is empty: it has visited every branch, and nothing is left as an unstated assumption.
+The number of rounds depends on how many decisions rely on earlier answers. Once the branches are settled, `sharpen` checks the plan once. You answer any new questions that affect the outcome, then confirm what you agreed.
 
 **It asked me two hundred questions. What went wrong?**
 Usually the scope was too large. Ask the agent to break the work into smaller pieces first, then grill each one. Very long sessions also drift into the **[dumb zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**, where the [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) is full enough that the questions get worse.

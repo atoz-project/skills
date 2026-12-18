@@ -17,4 +17,6 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 Model- or user-reachable (rich trigger phrasing so the model can reach for them).
 
 - **[grilling](./grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved.
+- **[reframe](./reframe/SKILL.md)** finds the expert terms that change a design choice and explains them as they come up in an interview.
+- **[sharpen](./sharpen/SKILL.md)** checks how to verify a decision before confirmation or rewrites a prompt with specific methods and evidence.
 - **[writing-for-agents](./writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.

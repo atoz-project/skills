@@ -6,9 +6,9 @@ It does not ask one question at a time, and it does not ask everything at once. 
 
 ## When to reach for it
 
-Type `/grilling`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it on its own when a task fits. It is the only [skill](https://www.aihero.dev/ai-coding-dictionary/skill) in the grilling family that is model-invoked, so you rarely type it. Usually a skill you *did* type runs it for you.
+Type `/grilling`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it on its own when a task fits. Usually another [skill](https://www.aihero.dev/ai-coding-dictionary/skill) runs the interview for you.
 
-Typing `/grilling` directly gets you the plain interview and nothing else. Where you want something more than that:
+Typing `/grilling` directly gets you the interview without writing files. Choose an entry point based on what you need.
 
 | What you have | Reach for |
 | --- | --- |
@@ -18,6 +18,16 @@ Typing `/grilling` directly gets you the plain interview and nothing else. Where
 | A question that talking cannot settle: how something should look or feel | [prototype](https://aihero.dev/skills-prototype): build the throwaway version, then come back |
 | A skill of your own that needs an interview | Invoke `/grilling` from it, rather than writing another interview |
 
+## Prerequisites
+
+For a selective install, include `reframe` and `sharpen` from this fork alongside `grilling`.
+
+## What to ask and how to check the answer
+
+Suppose you ask to stop duplicate reminders. Before mapping the design tree, `grilling` calls `reframe` unless the choice is simple and its consequences are clear. It brings up a term where it matters. “Should retrying the same request send just one reminder, even if the first response was lost? That's **idempotency**. Two different rules asking for a reminder would still count as two requests.”
+
+Before confirmation, `sharpen` checks the agreed outcome once. If the plan only counts successful requests, it may miss two deliveries. The interview can now ask whether to check the recipient's inbox as well. Once that gap is resolved, you go straight to confirmation. A request to map open questions stops at the map.
+
 ## The round, the frontier, and who decides
 
 The skill rests on three ideas.
@@ -26,7 +36,7 @@ The **design tree** is the model of the subject: decisions with decisions hangin
 
 Inside a round, every question has a fixed format: numbered and titled behind a `❓`, then the body, then the agent's recommended answer alone on a `➡️` line. This format lets you answer a round by number ("1 yes, 2 the second option, 3 no, here's why") instead of by quoting questions back. The format has one known problem. The recommendation sometimes argues *against* the question as it was worded, so agreeing with the recommendation means answering "no" to the question. When that happens, answer the recommendation and say so.
 
-The other half of the design is the split between facts and decisions. Facts are the skill's own job. When a frontier question needs something the [environment](https://www.aihero.dev/ai-coding-dictionary/environment) can settle, the agent dispatches a [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) to find out rather than asking you. Decisions are yours, and the agent must wait for them. An agent running `grilling` that answers its own decisions has broken the skill. The session ends when the frontier is empty. The agent then waits for you to confirm a shared understanding before it acts on what you agreed.
+The other half of the design is the split between facts and decisions. Facts are the skill's own job. When a frontier question needs something the [environment](https://www.aihero.dev/ai-coding-dictionary/environment) can settle, the agent dispatches a [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) to find out rather than asking you. Decisions are yours, and the agent must wait for them. An agent running `grilling` that answers its own decisions has broken the skill. After the final check, the agent waits for you to confirm the shared understanding before it acts on what you agreed.
 
 The frontier has one limit. The agent chooses it by judgement; it does not compute it from a graph. So it can put two questions in one round and only later find that one answer should have changed the other. The only guard is to tell it. That reopens the affected branch in the next round.
 
@@ -41,6 +51,9 @@ This page covers the mechanism. The wrapper skills' pages answer the questions p
 | What gets written to `GLOSSARY.md`, what becomes an ADR | [grill-with-docs](https://aihero.dev/skills-grill-with-docs) |
 
 ## Common questions
+
+**Do I need to run either helper myself?**
+No. The interview brings in the distinctions and evidence that affect your decisions. Use `/reframe` directly for a vocabulary guide with sources, or `/sharpen` for a rewritten prompt.
 
 **Can I go back to one question at a time?**
 Yes, and a large part of the audience does. Add this to your global `CLAUDE.md`:
@@ -74,6 +87,8 @@ This is a real bug, still unfixed, and users report it across [harnesses](https:
 
 ## It's working if
 
+- Each new term comes with a choice you can understand in your own words.
+- The final check leaves your earlier answers in place unless new evidence challenges them.
 - A round arrives as a numbered list, each question with its recommendation on a separate `➡️` line, and you can answer the whole round by number.
 - Nothing in a round needs another question in the same round answered first.
 - Later rounds ask things the first round could not have asked.

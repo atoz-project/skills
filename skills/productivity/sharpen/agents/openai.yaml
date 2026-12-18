@@ -1,0 +1,3 @@
+interface:
+  display_name: "Sharpen"
+  short_description: "Sharpen a task with evidence and a way to verify it"

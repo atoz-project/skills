@@ -10,6 +10,8 @@
 
 # Skills For Real Engineers
 
+> This fork adds [reframe](./skills/productivity/reframe/SKILL.md) and [sharpen](./skills/productivity/sharpen/SKILL.md) to [grilling](./skills/productivity/grilling/SKILL.md). Use all three skills from this fork for the integrated interview. The installation examples below point to the upstream collection.
+
 [![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills)
 
 My agent skills that I use every day to do real engineering - not vibe coding.
@@ -263,4 +265,6 @@ General workflow tools, not code-specific.
 **Model-invoked**
 
 - **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
+- **[reframe](./skills/productivity/reframe/SKILL.md)** finds the expert terms that change a design choice and explains them as they come up in an interview.
+- **[sharpen](./skills/productivity/sharpen/SKILL.md)** checks how to verify a decision before confirmation or rewrites a prompt with specific methods and evidence.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
