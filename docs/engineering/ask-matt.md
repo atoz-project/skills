@@ -10,6 +10,9 @@ You invoke this by typing `/ask-matt`; the agent won't reach for it on its own.
 
 | Your situation | What the router gives back |
 | --- | --- |
+| A change that might affect an older client | `/blast-radius` to check the downstream assumption |
+| A user journey that needs a repeatable check | `/create-verification-skill` to capture it, or `/maintain-verification-skill` to refresh an existing guide |
+| An invariant that must hold across event orders | `/create-formal-verification-skill` to check it, or `/maintain-formal-verification-skill` to check for drift |
 | A problem you can describe but can't name | `/reframe` for terms, examples and a clearer description |
 | A prompt with no clear way to check the result | `/sharpen` for a rewrite that specifies evidence and methods |
 | An idea, and no idea where to start | The head of the main flow, and whether the build is small enough to skip the spec |

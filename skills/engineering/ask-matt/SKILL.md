@@ -53,6 +53,14 @@ A starting situation that generates work, then merges onto the main flow.
 
   When the map clears, **it hands off, it doesn't build**: merge onto the main flow at **`/to-spec`**, which collapses the map's linked decisions into a buildable plan, then `/to-tickets` and `/implement` as usual. Looping the map straight into `/implement` skips that collapse and throws the linked detail away, so go straight to `/implement` only when the effort turned out genuinely small.
 
+## Verification
+
+- **`/blast-radius`** checks how a change reaches an unchanged consumer. Recommend it directly for an impact question. `/code-review` calls it when a changed contract exposes a consumer outside the diff.
+- **`/create-verification-skill`** writes a project skill to drive a real user journey and save evidence. Recommend **`/maintain-verification-skill`** when the instructions, helpers or feature map may be stale.
+- **`/create-formal-verification-skill`** writes a repeatable check for an invariant, such as one completion per job across retry orders. Recommend **`/maintain-formal-verification-skill`** when the covered code changes, even if the check still passes.
+
+For a routine rerun, point to the existing project skill. The four creation and maintenance commands are user-invoked.
+
 ## Codebase health
 
 Not feature work, just upkeep.

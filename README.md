@@ -10,9 +10,7 @@
 
 # Skills For Real Engineers
 
-> This fork adds [reframe](./skills/productivity/reframe/SKILL.md) and [sharpen](./skills/productivity/sharpen/SKILL.md) to [grilling](./skills/productivity/grilling/SKILL.md). Use all three skills from this fork for the integrated interview. The installation examples below point to the upstream collection.
-
-[![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills)
+> This fork of [Matt Pocock’s skills](https://github.com/mattpocock/skills) adds [reframe](./skills/productivity/reframe/SKILL.md) and [sharpen](./skills/productivity/sharpen/SKILL.md) to [grilling](./skills/productivity/grilling/SKILL.md). It also adds [blast-radius](./skills/engineering/blast-radius/SKILL.md) to code review and [four skills for creating and maintaining project checks](#verification).
 
 My agent skills that I use every day to do real engineering - not vibe coding.
 
@@ -26,7 +24,7 @@ If you want to keep up with changes to these skills, and any new ones I create, 
 
 ## Installation (30-second setup)
 
-A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
+Pick one installation method per agent to avoid duplicate skills. The plugin bundles the promoted skills. [skills.sh](https://skills.sh/) lets you select individual skills and edit the copies locally.
 
 ### 1. Get the skills
 
@@ -34,10 +32,11 @@ A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies
 <summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin install mattpocock-skills@claude-plugins-official
+claude plugin marketplace add atoz-project/skills
+claude plugin install atoz-skills@atoz-project
 ```
 
-Updates itself by default.
+To enable automatic updates, open `/plugin`, select **Marketplaces**, choose `atoz-project` and enable auto-update. To update manually, run `claude plugin update atoz-skills@atoz-project`.
 
 </details>
 
@@ -45,8 +44,8 @@ Updates itself by default.
 <summary><strong>Codex</strong></summary>
 
 ```bash
-codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
+codex plugin marketplace add atoz-project/skills
+codex plugin add atoz-skills@atoz-project
 ```
 
 Updates itself at startup.
@@ -57,21 +56,21 @@ Updates itself at startup.
 <summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary>
 
 ```bash
-copilot plugin marketplace add mattpocock/skills
-copilot plugin install mattpocock-skills@mattpocock
+copilot plugin marketplace add atoz-project/skills
+copilot plugin install atoz-skills@atoz-project
 ```
 
-Then, once, add to `~/.copilot/settings.json`:
+For automatic updates, merge this entry into `~/.copilot/settings.json`.
 
 ```json
 {
   "extraKnownMarketplaces": {
-    "mattpocock": { "source": { "source": "github", "repo": "mattpocock/skills" }, "autoUpdate": true }
+    "atoz-project": { "source": { "source": "github", "repo": "atoz-project/skills" }, "autoUpdate": true }
   }
 }
 ```
 
-In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mattpocock/skills`. It updates daily.
+In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/atoz-project/skills`. It updates daily.
 
 </details>
 
@@ -79,8 +78,8 @@ In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.c
 <summary><strong>Gemini CLI</strong> (manual updates)</summary>
 
 ```bash
-gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
-gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
+gemini skills install https://github.com/atoz-project/skills.git --path skills/engineering
+gemini skills install https://github.com/atoz-project/skills.git --path skills/productivity
 ```
 
 Re-run both commands to update.
@@ -91,28 +90,26 @@ Re-run both commands to update.
 <summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
 
 ```bash
-npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+npx skills@latest add atoz-project/skills
 ```
 
-When the installer asks which skills to take, include `setup-matt-pocock-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
+Select your agent and include `setup-matt-pocock-skills`. For design interviews, include `grilling`, `reframe` and `sharpen` together. For reviews that check downstream effects, include `code-review` and `blast-radius` together. Run `npx skills@latest update` to refresh installed skills and repeat `add` to pick up new ones.
 
-To install one skill exactly as it was at a commit, pin the installer and use the full SHA:
+To install a specific revision, replace `<full-sha>` with a commit from this fork.
 
 ```bash
-npx skills@1.10.1 add https://github.com/mattpocock/skills/tree/<full-sha>/skills/engineering/domain-modeling --copy
+npx skills@1.10.1 add "https://github.com/atoz-project/skills/tree/<full-sha>/skills/engineering/domain-modeling" --copy
 ```
 
 `skills-lock.json` records the commit it came from.
 
 </details>
 
-### 2. Run `/setup-matt-pocock-skills`
+### 2. Set up your repo
 
-In your agent, run it once per repo. It will:
+Run `setup-matt-pocock-skills` once per repo. In Claude Code with the plugin installed, use `/atoz-skills:setup-matt-pocock-skills`.
 
-- Ask you which issue tracker you want to use (GitHub, GitLab, local files, or anything else you describe)
-- Ask you what labels you apply to tickets when you triage them (`/triage` uses labels)
-- Ask you where you want to save any docs we create
+The skill checks the repo and asks you to confirm the issue tracker, triage labels and where to store domain docs.
 
 ### 3. Bam - you're ready to go.
 
@@ -192,6 +189,16 @@ I've built a **[`/tdd`](./skills/engineering/tdd/SKILL.md) skill** you can slot 
 
 For debugging, I've also built a **[`/diagnosing-bugs`](./skills/engineering/diagnosing-bugs/SKILL.md)** skill that wraps best debugging practices into a disciplined loop, gated phase by phase.
 
+#### Verification
+
+| What do you need to know? | Start here | After the code changes |
+| --- | --- | --- |
+| Could an older client misread this response? | [blast-radius](./skills/engineering/blast-radius/SKILL.md) | Run it again on the new diff. |
+| Does saving a note survive a restart? | [create-verification-skill](./skills/engineering/create-verification-skill/SKILL.md) | [maintain-verification-skill](./skills/engineering/maintain-verification-skill/SKILL.md) |
+| Could a retry complete the same job twice? | [create-formal-verification-skill](./skills/engineering/create-formal-verification-skill/SKILL.md) | [maintain-formal-verification-skill](./skills/engineering/maintain-formal-verification-skill/SKILL.md) |
+
+[code-review](./skills/engineering/code-review/SKILL.md) calls `blast-radius` when a change could affect an unchanged consumer. You choose when to create or maintain a project skill. Once created, run that local skill for routine checks.
+
 ### #4: We Built A Ball Of Mud
 
 > "Invest in the design of the system _every day_."
@@ -237,6 +244,10 @@ Skills I use daily for code work.
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.
 - **[retro](./skills/engineering/retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
+- **[create-verification-skill](./skills/engineering/create-verification-skill/SKILL.md)** Build a reusable project skill that runs a real user journey and saves evidence.
+- **[maintain-verification-skill](./skills/engineering/maintain-verification-skill/SKILL.md)** Replay mapped features and repair stale verification steps while preserving product failures.
+- **[create-formal-verification-skill](./skills/engineering/create-formal-verification-skill/SKILL.md)** Check an invariant across possible states and write a project skill to rerun the check.
+- **[maintain-formal-verification-skill](./skills/engineering/maintain-formal-verification-skill/SKILL.md)** Compare a formal check with current code and distinguish a stale model from a broken invariant.
 
 **Model-invoked**
 
@@ -247,6 +258,7 @@ Skills I use daily for code work.
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model: challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
 - **[code-review](./skills/engineering/code-review/SKILL.md)**: Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents so neither pollutes the other.
+- **[blast-radius](./skills/engineering/blast-radius/SKILL.md)** Test what a change could break outside the diff. Check the assumption an unchanged consumer relies on.
 - **[pr](./skills/engineering/pr/SKILL.md)**: The shape a pull request body should take: a summary as the smallest visual that makes the change clear, before/after evidence that it works, and a merge-danger call (one-way or two-way door, plus blast radius).
 - **[wizard](./skills/engineering/wizard/SKILL.md)**: Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
 

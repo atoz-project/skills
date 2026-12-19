@@ -32,6 +32,12 @@ The Spec axis needs a spec to exist and be findable. It looks in this order:
 
 Step 1 depends on the tracker doc, which [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) writes. Without it the axis still works if you hand it a path. With no spec at all, the skill skips the Spec sub-agent and the report says "no spec available" rather than inventing requirements.
 
+## What if an unchanged client breaks?
+
+A server can follow its new spec and still send a response an older client misreads. When a change crosses that kind of boundary, the reviewer calls [blast-radius](https://github.com/atoz-project/skills/blob/main/docs/engineering/blast-radius.md) once. It checks the assumption against the real consumer where possible.
+
+The evidence appears beside a finding or in a short **Impact** note. Missing checks stay visible, including when the helper is unavailable. The two review counts stay separate.
+
 ## The two axes
 
 | | Standards | Spec |

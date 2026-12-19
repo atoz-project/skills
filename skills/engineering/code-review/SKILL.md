@@ -73,9 +73,17 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
-### 5. Aggregate
+### 5. Check exposed consumers
+
+As the coordinator, look for a changed contract with a plausible effect outside the diff. Examples include a persisted value read by old clients, a shared default, or teardown that now runs before a pending write. Skip this step for self-contained changes.
+
+For an exposed consumer, call the Skill tool with "blast-radius" once in **review mode**. Use the helper from the same plugin when names are qualified. Pass the same comparison, the affected boundary and any evidence already gathered. If the Skill tool is unavailable, follow this collection's installed blast-radius instructions directly. If the skill is missing, continue the review and identify the unverified assumption.
+
+### 6. Aggregate
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+
+Attach impact evidence to the relevant finding. For any remaining downstream effects, add a short **Impact** note before the summary, including unverified assumptions. Keep the two finding counts unchanged by that note.
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
