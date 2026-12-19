@@ -63,7 +63,13 @@ For a routine rerun, point to the existing project skill. The four creation and 
 
 ## Codebase health
 
-Not feature work, just upkeep.
+Use the evidence the user wants to examine to choose the starting point.
+
+- **`/retro`** reviews one session. If the question is whether a mistake recurs across commits, recommend **`/correct`**. It needs two independent incidents and ranks the gaps that remain.
+- **`/no-prose`** audits instructions against the checks that actually run. Recommend it for a crowded `AGENTS.md` or a rule whose purpose is unclear.
+- **`/principle-encode-lessons-in-structure`** weighs safeguards for one known mistake. Both audits use it. Reach for it directly when the question is how to prevent a specific failure.
+
+The user starts either audit. Both default to read-only. Mention `--fix` only for implementation requests, `/correct --full-history` for a complete history review and `/no-prose --eval` for a blinded comparison of disputed guidance.
 
 - **`/improve-codebase-architecture`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
 

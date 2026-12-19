@@ -97,7 +97,16 @@ Let the user select the agent and skills. Avoid `--all` because the installer al
 npx skills@latest add atoz-project/skills
 ```
 
-Select your agent and include `setup-matt-pocock-skills`. For design interviews, include `grilling`, `reframe` and `sharpen` together. For reviews that check downstream effects, include `code-review` and `blast-radius` together. Run `npx skills@latest update` to refresh installed skills and repeat `add` to pick up new ones.
+Select your agent and include `setup-matt-pocock-skills`. Pick the related skills for each workflow you use.
+
+| Workflow | Install together |
+| --- | --- |
+| Design interviews | `grilling`, `reframe`, `sharpen` |
+| Reviews with downstream checks | `code-review`, `blast-radius` |
+| Recurring mistakes | `correct`, `principle-encode-lessons-in-structure`, `blast-radius` |
+| Instruction audits | `no-prose`, `principle-encode-lessons-in-structure`, `writing-for-agents` |
+
+Run `npx skills@latest update` to refresh installed skills and repeat `add` to pick up new ones.
 
 </canonical-block>
 

@@ -93,7 +93,16 @@ Re-run both commands to update.
 npx skills@latest add atoz-project/skills
 ```
 
-Select your agent and include `setup-matt-pocock-skills`. For design interviews, include `grilling`, `reframe` and `sharpen` together. For reviews that check downstream effects, include `code-review` and `blast-radius` together. Run `npx skills@latest update` to refresh installed skills and repeat `add` to pick up new ones.
+Select your agent and include `setup-matt-pocock-skills`. Pick the related skills for each workflow you use.
+
+| Workflow | Install together |
+| --- | --- |
+| Design interviews | `grilling`, `reframe`, `sharpen` |
+| Reviews with downstream checks | `code-review`, `blast-radius` |
+| Recurring mistakes | `correct`, `principle-encode-lessons-in-structure`, `blast-radius` |
+| Instruction audits | `no-prose`, `principle-encode-lessons-in-structure`, `writing-for-agents` |
+
+Run `npx skills@latest update` to refresh installed skills and repeat `add` to pick up new ones.
 
 To install a specific revision, replace `<full-sha>` with a commit from this fork.
 
@@ -219,6 +228,17 @@ This is built in to every layer of these skills:
 
 And crucially, [`/improve-codebase-architecture`](./skills/engineering/improve-codebase-architecture/SKILL.md) surveys a codebase for deepening opportunities and hands you the candidates. I recommend running it on your codebase once every few days. It is a survey, not a rescue: on a genuinely old codebase it will find real candidates, but it won't untangle the mud for you.
 
+#### Preventing repeat mistakes
+
+| Your question | Start with |
+| --- | --- |
+| What made this session difficult? | [retro](./skills/engineering/retro/SKILL.md) |
+| Which mistakes keep recurring across changes? | [correct](./skills/engineering/correct/SKILL.md) |
+| Which instructions in `AGENTS.md` still earn their place? | [no-prose](./skills/engineering/no-prose/SKILL.md) |
+| How could we prevent this specific mistake? | [principle-encode-lessons-in-structure](./skills/engineering/principle-encode-lessons-in-structure/SKILL.md) |
+
+Both audits start read-only. Ask for `--fix` to implement a change. Use `/correct --full-history` for a complete history review or `/no-prose --eval` to compare disputed wording in isolated runs.
+
 ### Summary
 
 Software engineering fundamentals matter more than ever. These skills are my best effort at condensing these fundamentals into repeatable practices, to help you ship the best apps of your career. Enjoy.
@@ -244,6 +264,8 @@ Skills I use daily for code work.
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.
 - **[retro](./skills/engineering/retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
+- **[correct](./skills/engineering/correct/SKILL.md)** Find recurring engineering mistakes in Git history and rank ways to prevent them.
+- **[no-prose](./skills/engineering/no-prose/SKILL.md)** Audit instructions one claim at a time and show which safeguards can replace them.
 - **[create-verification-skill](./skills/engineering/create-verification-skill/SKILL.md)** Build a reusable project skill that runs a real user journey and saves evidence.
 - **[maintain-verification-skill](./skills/engineering/maintain-verification-skill/SKILL.md)** Replay mapped features and repair stale verification steps while preserving product failures.
 - **[create-formal-verification-skill](./skills/engineering/create-formal-verification-skill/SKILL.md)** Check an invariant across possible states and write a project skill to rerun the check.
@@ -259,6 +281,7 @@ Skills I use daily for code work.
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
 - **[code-review](./skills/engineering/code-review/SKILL.md)**: Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents so neither pollutes the other.
 - **[blast-radius](./skills/engineering/blast-radius/SKILL.md)** Test what a change could break outside the diff. Check the assumption an unchanged consumer relies on.
+- **[principle-encode-lessons-in-structure](./skills/engineering/principle-encode-lessons-in-structure/SKILL.md)** Choose a safeguard for a recurring mistake and show what it actually covers.
 - **[pr](./skills/engineering/pr/SKILL.md)**: The shape a pull request body should take: a summary as the smallest visual that makes the change clear, before/after evidence that it works, and a merge-danger call (one-way or two-way door, plus blast radius).
 - **[wizard](./skills/engineering/wizard/SKILL.md)**: Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
 

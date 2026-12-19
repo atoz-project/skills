@@ -50,6 +50,13 @@ By default it reviews the current session. That is the best case, because the st
 
 Usually not, and `retro` pushes back on this more than anything else. A line in `CLAUDE.md` loads into every session, gives less weight to everything else in the file, and goes out of date as the code changes. If the mistake is mechanical, the fix is a check that fails. If it is a judgement call, it goes in the coding standards the reviewer reads. `AGENTS.md` and `CLAUDE.md` are for navigation pointers and little else. For the same reason, `retro` is not a [memory system](https://www.aihero.dev/ai-coding-dictionary/memory-system). It does not store what happened. It changes the environment so the mistake cannot happen again.
 
+**Will a retrospective audit the whole repository?**
+
+It stays with the session. It can suggest two follow-ups that you start yourself.
+
+- [correct](https://github.com/atoz-project/skills/blob/main/docs/engineering/correct.md) looks for independent incidents in the project history.
+- [no-prose](https://github.com/atoz-project/skills/blob/main/docs/engineering/no-prose.md) checks the instructions in a file against existing safeguards.
+
 **My setup mentions `CODING_STANDARDS.md` and I don't have one. Where does it come from?**
 
 No skill ships the file. The first time a session finds a judgement-call rule for the reviewer, `retro` proposes to create it. After you accept, [code-review](https://aihero.dev/skills-code-review) reads it. Any other standards doc you already keep, such as `CONTRIBUTING.md`, works the same way.

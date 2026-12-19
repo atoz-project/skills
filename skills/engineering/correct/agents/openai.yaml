@@ -1,0 +1,5 @@
+interface:
+  display_name: "Correct"
+  short_description: "Rank recurring mistakes and ways to prevent them"
+policy:
+  allow_implicit_invocation: false
