@@ -10,7 +10,7 @@
 
 # Skills For Real Engineers
 
-> This fork of [Matt Pocock’s skills](https://github.com/mattpocock/skills) adds [reframe](./skills/productivity/reframe/SKILL.md) and [sharpen](./skills/productivity/sharpen/SKILL.md) to [grilling](./skills/productivity/grilling/SKILL.md). The plugin includes all three.
+> This fork of [Matt Pocock’s skills](https://github.com/mattpocock/skills) adds [reframe](./skills/productivity/reframe/SKILL.md) and [sharpen](./skills/productivity/sharpen/SKILL.md) to [grilling](./skills/productivity/grilling/SKILL.md). It also adds [blast-radius](./skills/engineering/blast-radius/SKILL.md) to code review and [four skills for creating and maintaining project checks](#verification).
 
 My agent skills that I use every day to do real engineering - not vibe coding.
 
@@ -93,7 +93,7 @@ Re-run both commands to update.
 npx skills@latest add atoz-project/skills
 ```
 
-Select your agent and include `setup-matt-pocock-skills`. For design interviews, include `grilling`, `reframe` and `sharpen` together. Run `npx skills@latest update` to refresh installed skills and repeat `add` to pick up new ones.
+Select your agent and include `setup-matt-pocock-skills`. For design interviews, include `grilling`, `reframe` and `sharpen` together. For reviews that check downstream effects, include `code-review` and `blast-radius` together. Run `npx skills@latest update` to refresh installed skills and repeat `add` to pick up new ones.
 
 To install a specific revision, replace `<full-sha>` with a commit from this fork.
 
@@ -189,6 +189,16 @@ I've built a **[`/tdd`](./skills/engineering/tdd/SKILL.md) skill** you can slot 
 
 For debugging, I've also built a **[`/diagnosing-bugs`](./skills/engineering/diagnosing-bugs/SKILL.md)** skill that wraps best debugging practices into a disciplined loop, gated phase by phase.
 
+#### Verification
+
+| What do you need to know? | Start here | After the code changes |
+| --- | --- | --- |
+| Could an older client misread this response? | [blast-radius](./skills/engineering/blast-radius/SKILL.md) | Run it again on the new diff. |
+| Does saving a note survive a restart? | [create-verification-skill](./skills/engineering/create-verification-skill/SKILL.md) | [maintain-verification-skill](./skills/engineering/maintain-verification-skill/SKILL.md) |
+| Could a retry complete the same job twice? | [create-formal-verification-skill](./skills/engineering/create-formal-verification-skill/SKILL.md) | [maintain-formal-verification-skill](./skills/engineering/maintain-formal-verification-skill/SKILL.md) |
+
+[code-review](./skills/engineering/code-review/SKILL.md) calls `blast-radius` when a change could affect an unchanged consumer. You choose when to create or maintain a project skill. Once created, run that local skill for routine checks.
+
 ### #4: We Built A Ball Of Mud
 
 > "Invest in the design of the system _every day_."
@@ -234,6 +244,10 @@ Skills I use daily for code work.
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.
 - **[retro](./skills/engineering/retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
+- **[create-verification-skill](./skills/engineering/create-verification-skill/SKILL.md)** Build a reusable project skill that runs a real user journey and saves evidence.
+- **[maintain-verification-skill](./skills/engineering/maintain-verification-skill/SKILL.md)** Replay mapped features and repair stale verification steps while preserving product failures.
+- **[create-formal-verification-skill](./skills/engineering/create-formal-verification-skill/SKILL.md)** Check an invariant across possible states and write a project skill to rerun the check.
+- **[maintain-formal-verification-skill](./skills/engineering/maintain-formal-verification-skill/SKILL.md)** Compare a formal check with current code and distinguish a stale model from a broken invariant.
 
 **Model-invoked**
 
@@ -244,6 +258,7 @@ Skills I use daily for code work.
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model: challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
 - **[code-review](./skills/engineering/code-review/SKILL.md)**: Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents so neither pollutes the other.
+- **[blast-radius](./skills/engineering/blast-radius/SKILL.md)** Test what a change could break outside the diff. Check the assumption an unchanged consumer relies on.
 - **[pr](./skills/engineering/pr/SKILL.md)**: The shape a pull request body should take: a summary as the smallest visual that makes the change clear, before/after evidence that it works, and a merge-danger call (one-way or two-way door, plus blast radius).
 - **[wizard](./skills/engineering/wizard/SKILL.md)**: Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
 

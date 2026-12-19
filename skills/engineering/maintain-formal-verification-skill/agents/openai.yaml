@@ -1,0 +1,5 @@
+interface:
+  display_name: "Maintain Formal Verification Skill"
+  short_description: "Check for model drift and replay counterexamples"
+policy:
+  allow_implicit_invocation: false

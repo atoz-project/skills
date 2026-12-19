@@ -1,7 +1,7 @@
 {
   "name": "atoz-skills",
   "version": "1.3.2",
-  "description": "Engineering and productivity skills based on Matt Pocock’s collection, with reframe and sharpen built into design interviews.",
+  "description": "Engineering and productivity skills based on Matt Pocock’s collection, with design interviews, downstream impact checks and project-specific verification.",
   "author": {
     "name": "Matt Pocock",
     "url": "https://www.aihero.dev"
@@ -36,6 +36,11 @@
     "./skills/engineering/domain-modeling",
     "./skills/engineering/codebase-design",
     "./skills/engineering/code-review",
+    "./skills/engineering/blast-radius",
+    "./skills/engineering/create-verification-skill",
+    "./skills/engineering/maintain-verification-skill",
+    "./skills/engineering/create-formal-verification-skill",
+    "./skills/engineering/maintain-formal-verification-skill",
     "./skills/engineering/pr",
     "./skills/engineering/retro",
     "./skills/engineering/wizard",

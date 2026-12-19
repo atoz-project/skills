@@ -10,7 +10,7 @@
       "name": "atoz-skills",
       "source": "./",
       "version": "1.3.2",
-      "description": "Engineering and productivity skills based on Matt Pocock’s collection, with reframe and sharpen built into design interviews.",
+      "description": "Engineering and productivity skills based on Matt Pocock’s collection, with design interviews, downstream impact checks and project-specific verification.",
       "category": "engineering",
       "keywords": [
         "engineering",

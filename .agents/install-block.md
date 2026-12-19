@@ -97,7 +97,7 @@ Let the user select the agent and skills. Avoid `--all` because the installer al
 npx skills@latest add atoz-project/skills
 ```
 
-Select your agent and include `setup-matt-pocock-skills`. For design interviews, include `grilling`, `reframe` and `sharpen` together. Run `npx skills@latest update` to refresh installed skills and repeat `add` to pick up new ones.
+Select your agent and include `setup-matt-pocock-skills`. For design interviews, include `grilling`, `reframe` and `sharpen` together. For reviews that check downstream effects, include `code-review` and `blast-radius` together. Run `npx skills@latest update` to refresh installed skills and repeat `add` to pick up new ones.
 
 </canonical-block>
 
