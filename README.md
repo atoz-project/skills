@@ -10,9 +10,7 @@
 
 # Skills For Real Engineers
 
-> This fork adds [reframe](./skills/productivity/reframe/SKILL.md) and [sharpen](./skills/productivity/sharpen/SKILL.md) to [grilling](./skills/productivity/grilling/SKILL.md). Use all three skills from this fork for the integrated interview. The installation examples below point to the upstream collection.
-
-[![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills)
+> This fork of [Matt Pocock’s skills](https://github.com/mattpocock/skills) adds [reframe](./skills/productivity/reframe/SKILL.md) and [sharpen](./skills/productivity/sharpen/SKILL.md) to [grilling](./skills/productivity/grilling/SKILL.md). The plugin includes all three.
 
 My agent skills that I use every day to do real engineering - not vibe coding.
 
@@ -26,7 +24,7 @@ If you want to keep up with changes to these skills, and any new ones I create, 
 
 ## Installation (30-second setup)
 
-A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
+Pick one installation method per agent to avoid duplicate skills. The plugin bundles the promoted skills. [skills.sh](https://skills.sh/) lets you select individual skills and edit the copies locally.
 
 ### 1. Get the skills
 
@@ -34,10 +32,11 @@ A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies
 <summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin install mattpocock-skills@claude-plugins-official
+claude plugin marketplace add atoz-project/skills
+claude plugin install atoz-skills@atoz-project
 ```
 
-Updates itself by default.
+To enable automatic updates, open `/plugin`, select **Marketplaces**, choose `atoz-project` and enable auto-update. To update manually, run `claude plugin update atoz-skills@atoz-project`.
 
 </details>
 
@@ -45,8 +44,8 @@ Updates itself by default.
 <summary><strong>Codex</strong></summary>
 
 ```bash
-codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
+codex plugin marketplace add atoz-project/skills
+codex plugin add atoz-skills@atoz-project
 ```
 
 Updates itself at startup.
@@ -57,21 +56,21 @@ Updates itself at startup.
 <summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary>
 
 ```bash
-copilot plugin marketplace add mattpocock/skills
-copilot plugin install mattpocock-skills@mattpocock
+copilot plugin marketplace add atoz-project/skills
+copilot plugin install atoz-skills@atoz-project
 ```
 
-Then, once, add to `~/.copilot/settings.json`:
+For automatic updates, merge this entry into `~/.copilot/settings.json`.
 
 ```json
 {
   "extraKnownMarketplaces": {
-    "mattpocock": { "source": { "source": "github", "repo": "mattpocock/skills" }, "autoUpdate": true }
+    "atoz-project": { "source": { "source": "github", "repo": "atoz-project/skills" }, "autoUpdate": true }
   }
 }
 ```
 
-In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mattpocock/skills`. It updates daily.
+In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/atoz-project/skills`. It updates daily.
 
 </details>
 
@@ -79,8 +78,8 @@ In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.c
 <summary><strong>Gemini CLI</strong> (manual updates)</summary>
 
 ```bash
-gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
-gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
+gemini skills install https://github.com/atoz-project/skills.git --path skills/engineering
+gemini skills install https://github.com/atoz-project/skills.git --path skills/productivity
 ```
 
 Re-run both commands to update.
@@ -91,28 +90,26 @@ Re-run both commands to update.
 <summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
 
 ```bash
-npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+npx skills@latest add atoz-project/skills
 ```
 
-When the installer asks which skills to take, include `setup-matt-pocock-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
+Select your agent and include `setup-matt-pocock-skills`. For design interviews, include `grilling`, `reframe` and `sharpen` together. Run `npx skills@latest update` to refresh installed skills and repeat `add` to pick up new ones.
 
-To install one skill exactly as it was at a commit, pin the installer and use the full SHA:
+To install a specific revision, replace `<full-sha>` with a commit from this fork.
 
 ```bash
-npx skills@1.10.1 add https://github.com/mattpocock/skills/tree/<full-sha>/skills/engineering/domain-modeling --copy
+npx skills@1.10.1 add "https://github.com/atoz-project/skills/tree/<full-sha>/skills/engineering/domain-modeling" --copy
 ```
 
 `skills-lock.json` records the commit it came from.
 
 </details>
 
-### 2. Run `/setup-matt-pocock-skills`
+### 2. Set up your repo
 
-In your agent, run it once per repo. It will:
+Run `setup-matt-pocock-skills` once per repo. In Claude Code with the plugin installed, use `/atoz-skills:setup-matt-pocock-skills`.
 
-- Ask you which issue tracker you want to use (GitHub, GitLab, local files, or anything else you describe)
-- Ask you what labels you apply to tickets when you triage them (`/triage` uses labels)
-- Ask you where you want to save any docs we create
+The skill checks the repo and asks you to confirm the issue tracker, triage labels and where to store domain docs.
 
 ### 3. Bam - you're ready to go.
 
