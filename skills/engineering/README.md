@@ -17,6 +17,8 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[implement-spec](./implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
 - **[wayfinder](./wayfinder/SKILL.md)**: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on the issue tracker, resolved one at a time until the way to the destination is clear.
 - **[retro](./retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
+- **[correct](./correct/SKILL.md)** Find recurring engineering mistakes in Git history and rank ways to prevent them.
+- **[no-prose](./no-prose/SKILL.md)** Audit instructions one claim at a time and show which safeguards can replace them.
 - **[create-verification-skill](./create-verification-skill/SKILL.md)** Build a reusable project skill that runs a real user journey and saves evidence.
 - **[maintain-verification-skill](./maintain-verification-skill/SKILL.md)** Replay mapped features and repair stale verification steps while preserving product failures.
 - **[create-formal-verification-skill](./create-formal-verification-skill/SKILL.md)** Check an invariant across possible states and write a project skill to rerun the check.
@@ -35,5 +37,6 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 - **[codebase-design](./codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: small interfaces, clean seams, testable through the interface.
 - **[code-review](./code-review/SKILL.md)**: Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents.
 - **[blast-radius](./blast-radius/SKILL.md)** Test what a change could break outside the diff. Check the assumption an unchanged consumer relies on.
+- **[principle-encode-lessons-in-structure](./principle-encode-lessons-in-structure/SKILL.md)** Choose a safeguard for a recurring mistake and show what it actually covers.
 - **[pr](./pr/SKILL.md)**: The shape a pull request body should take: a summary as the smallest visual that makes the change clear, before/after evidence that it works, and a merge-danger call (one-way or two-way door, plus blast radius).
 - **[wizard](./wizard/SKILL.md)**: Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
