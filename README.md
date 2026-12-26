@@ -99,6 +99,7 @@ Select your agent and include `setup-matt-pocock-skills`. Pick the related skill
 | --- | --- |
 | Design interviews | `grilling`, `reframe`, `sharpen` |
 | Reviews with downstream checks | `code-review`, `blast-radius` |
+| Thermo-nuclear reviews | `thermos`, `thermo-nuclear-review`, `thermo-nuclear-code-quality-review` |
 | Recurring mistakes | `correct`, `principle-encode-lessons-in-structure`, `blast-radius` |
 | Instruction audits | `no-prose`, `principle-encode-lessons-in-structure`, `writing-for-agents` |
 
@@ -270,6 +271,7 @@ Skills I use daily for code work.
 - **[maintain-verification-skill](./skills/engineering/maintain-verification-skill/SKILL.md)** Replay mapped features and repair stale verification steps while preserving product failures.
 - **[create-formal-verification-skill](./skills/engineering/create-formal-verification-skill/SKILL.md)** Check an invariant across possible states and write a project skill to rerun the check.
 - **[maintain-formal-verification-skill](./skills/engineering/maintain-formal-verification-skill/SKILL.md)** Compare a formal check with current code and distinguish a stale model from a broken invariant.
+- **[thermos](./skills/engineering/thermos/SKILL.md)**: Run both thermo-nuclear review passes in parallel (correctness/security and code quality), then synthesize their findings.
 
 **Model-invoked**
 
@@ -280,6 +282,8 @@ Skills I use daily for code work.
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model: challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
 - **[code-review](./skills/engineering/code-review/SKILL.md)**: Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents so neither pollutes the other.
+- **[thermo-nuclear-review](./skills/engineering/thermo-nuclear-review/SKILL.md)**: Deep branch audit focused on bugs, breaking changes, security issues, devex regressions, and feature-gate leaks.
+- **[thermo-nuclear-code-quality-review](./skills/engineering/thermo-nuclear-code-quality-review/SKILL.md)**: Strict maintainability review for code-judo simplification, 1k-line file growth, spaghetti branching, and clean boundaries.
 - **[blast-radius](./skills/engineering/blast-radius/SKILL.md)** Test what a change could break outside the diff. Check the assumption an unchanged consumer relies on.
 - **[principle-encode-lessons-in-structure](./skills/engineering/principle-encode-lessons-in-structure/SKILL.md)** Choose a safeguard for a recurring mistake and show what it actually covers.
 - **[pr](./skills/engineering/pr/SKILL.md)**: The shape a pull request body should take: a summary as the smallest visual that makes the change clear, before/after evidence that it works, and a merge-danger call (one-way or two-way door, plus blast radius).
