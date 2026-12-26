@@ -103,6 +103,7 @@ Select your agent and include `setup-matt-pocock-skills`. Pick the related skill
 | --- | --- |
 | Design interviews | `grilling`, `reframe`, `sharpen` |
 | Reviews with downstream checks | `code-review`, `blast-radius` |
+| Thermo-nuclear reviews | `thermos`, `thermo-nuclear-review`, `thermo-nuclear-code-quality-review` |
 | Recurring mistakes | `correct`, `principle-encode-lessons-in-structure`, `blast-radius` |
 | Instruction audits | `no-prose`, `principle-encode-lessons-in-structure`, `writing-for-agents` |
 

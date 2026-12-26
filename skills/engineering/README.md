@@ -23,6 +23,7 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[maintain-verification-skill](./maintain-verification-skill/SKILL.md)** Replay mapped features and repair stale verification steps while preserving product failures.
 - **[create-formal-verification-skill](./create-formal-verification-skill/SKILL.md)** Check an invariant across possible states and write a project skill to rerun the check.
 - **[maintain-formal-verification-skill](./maintain-formal-verification-skill/SKILL.md)** Compare a formal check with current code and distinguish a stale model from a broken invariant.
+- **[thermos](./thermos/SKILL.md)**: Run both thermo-nuclear review passes in parallel (correctness/security and code quality), then synthesize their findings.
 
 ## Model-invoked
 
@@ -36,6 +37,8 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 - **[domain-modeling](./domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model by challenging terms, stress-testing with scenarios, and updating `GLOSSARY.md` and ADRs inline.
 - **[codebase-design](./codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: small interfaces, clean seams, testable through the interface.
 - **[code-review](./code-review/SKILL.md)**: Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents.
+- **[thermo-nuclear-review](./thermo-nuclear-review/SKILL.md)**: Deep branch audit focused on bugs, breaking changes, security issues, devex regressions, and feature-gate leaks.
+- **[thermo-nuclear-code-quality-review](./thermo-nuclear-code-quality-review/SKILL.md)**: Strict maintainability review for code-judo simplification, 1k-line file growth, spaghetti branching, and clean boundaries.
 - **[blast-radius](./blast-radius/SKILL.md)** Test what a change could break outside the diff. Check the assumption an unchanged consumer relies on.
 - **[principle-encode-lessons-in-structure](./principle-encode-lessons-in-structure/SKILL.md)** Choose a safeguard for a recurring mistake and show what it actually covers.
 - **[pr](./pr/SKILL.md)**: The shape a pull request body should take: a summary as the smallest visual that makes the change clear, before/after evidence that it works, and a merge-danger call (one-way or two-way door, plus blast radius).

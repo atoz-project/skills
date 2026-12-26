@@ -55,6 +55,7 @@ A starting situation that generates work, then merges onto the main flow.
 
 ## Verification
 
+- **`/thermos`** runs two deep diff audits in parallel in fresh context windows and synthesizes them into one verdict: **`/thermo-nuclear-review`** (bugs, breaking changes, security, devex regressions, feature-gate leaks) and **`/thermo-nuclear-code-quality-review`** (code-judo simplification, 1k-line rule, spaghetti branching, boundary cleanliness). Recommend it for high-risk or complex branches when you want deeper correctness/security and harsher structural review than `/code-review`'s Standards + Spec check. Either pass can also be run on its own.
 - **`/blast-radius`** checks how a change reaches an unchanged consumer. Recommend it directly for an impact question. `/code-review` calls it when a changed contract exposes a consumer outside the diff.
 - **`/create-verification-skill`** writes a project skill to drive a real user journey and save evidence. Recommend **`/maintain-verification-skill`** when the instructions, helpers or feature map may be stale.
 - **`/create-formal-verification-skill`** writes a repeatable check for an invariant, such as one completion per job across retry orders. Recommend **`/maintain-formal-verification-skill`** when the covered code changes, even if the check still passes.
